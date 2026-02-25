@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>本地追番</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="sidebar__brand">
+          <div class="sidebar__logo"></div>
+          <div class="sidebar__name">动漫世界</div>
+        </div>
+
+        <nav class="nav">
+          <a class="nav__item nav__item--active" id="navWatch" href="#watch">
+            <span class="nav__dot"></span>
+            <span>观看</span>
+          </a>
+          <a class="nav__item" id="navSearch" href="#search">
+            <span class="nav__dot"></span>
+            <span>搜索</span>
+          </a>
+          <a class="nav__item" id="navDownloads" href="#downloads">
+            <span class="nav__dot"></span>
+            <span>下载进度</span>
+          </a>
+        </nav>
+
+        <div class="sidebar__card">
+          <div class="sidebar__cardTitle">本地模式</div>
+          <div class="sidebar__cardDesc">无账号、无登录，数据仅在本机。</div>
+        </div>
+      </aside>
+
+      <div class="content">
+        <header class="header">
+          <div class="header__search" id="headerSearch">
+            <div class="searchBar">
+              <span class="searchBar__icon"></span>
+              <input id="keyword" class="searchBar__input" placeholder="搜索动漫、字幕组、标题..." />
+            </div>
+            <button id="btnSearch" class="primaryBtn">搜索</button>
+          </div>
+
+          <div class="header__search is-hidden" id="headerWatch">
+            <div class="headerTitle">已下载 · 本地播放</div>
+            <button class="primaryBtn" id="btnHeroRefresh">刷新已下载</button>
+          </div>
+
+          
+          <div class="header__right">
+            <div class="avatar" title="本地使用，无需登录"></div>
+          </div>
+        </header>
+
+        <main class="main">
+          <section class="hero" id="viewWatch">
+            <div class="hero__bg"></div>
+            <div class="hero__inner">
+              <div class="hero__left">
+                <div class="badge">在线播放</div>
+                <div class="hero__title" id="playerMeta">选择右侧视频开始播放</div>
+                <div class="hero__sub">下载完成的视频会出现在右侧列表，可直接播放。</div>
+              </div>
+              <div class="hero__right">
+                <div class="playerShell">
+                  <video id="video" class="playerShell__video" controls playsinline></video>
+                  <div id="playerHint" class="playerShell__hint"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" id="viewVideos">
+            <div class="panel__header">
+              <div class="panel__title">已下载视频</div>
+              <div class="panel__meta" id="videosMeta">来自 completed/</div>
+            </div>
+            <div class="panel__body">
+              <div id="videos" class="videos"></div>
+            </div>
+          </section>
+
+          <section class="grid is-hidden" id="viewSearch">
+            <div class="panel">
+              <div class="panel__header">
+                <div class="panel__title">搜索结果</div>
+                <div class="panel__meta" id="resultMeta">输入关键词并搜索</div>
+              </div>
+              <div class="panel__body">
+                <div id="results" class="results"></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel__header">
+                <div class="panel__title">条目种子</div>
+                <div class="panel__meta" id="linksMeta">选择一个条目以查看种子</div>
+              </div>
+              <div class="panel__body">
+                <div id="links" class="links"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel is-hidden" id="viewDownloads">
+            <div class="panel__header">
+              <div class="panel__title">下载进度</div>
+              <div class="panel__meta" id="downloadsMeta">实时监测 qBittorrent</div>
+            </div>
+            <div class="panel__body">
+              <div class="downloadsToolbar">
+                <button class="btn" id="btnDlRefresh">立即刷新</button>
+                <label class="switch">
+                  <input type="checkbox" id="chkDlAuto" checked />
+                  <span class="switch__track"></span>
+                  <span class="switch__label">自动刷新(2s)</span>
+                </label>
+              </div>
+              <div id="downloads" class="downloads"></div>
+            </div>
+          </section>
+
+                  </main>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
